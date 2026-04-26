@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Bouquet ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to top, #ffe6ea, #fff);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#openBtn {
+  padding: 15px 30px;
+  font-size: 22px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.hidden { display: none; }
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100px) rotate(0); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Bouquet */
+#bouquet {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  transform: scale(0);
+  transition: transform 0.8s ease;
+}
+
+.heart {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart.left { left: 30px; top: 0; }
+.heart.right { right: 30px; top: 0; }
+.heart.bottom {
+  top: 50px;
+  left: 60px;
+  width: 100px;
+  height: 100px;
+  transform: rotate(45deg);
+  border-radius: 20px;
+}
+
+.flower { position: absolute; font-size: 20px; }
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  width: 20px;
+  height: 25px;
+  background: pink;
+  border-radius: 50%;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110vh); }
+}
+
+/* WhatsApp style envelope */
+#envelope {
+  position: absolute;
+  bottom: 30px;
+  background: #dcf8c6;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 260px;
+  transform: scale(0);
+  transition: transform 0.6s ease;
+}
+
+#typingText {
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+
+.timestamp {
+  font-size: 11px;
+  text-align: right;
+  color: gray;
+}
+
+</style>
+</head>
+<body>
+
+<button id="openBtn">Click to Open ❤️</button>
+
+<div id="bouquet" class="hidden">
+  <div class="heart left"></div>
+  <div class="heart right"></div>
+  <div class="heart bottom"></div>
+
+  <div class="flower" style="top:30px; left:60px;">🌹</div>
+  <div class="flower" style="top:40px; right:60px;">🌷</div>
+  <div class="flower" style="top:80px; left:90px;">🌸</div>
+  <div class="flower" style="top:90px; left:40px;">🌹</div>
+  <div class="flower" style="top:90px; right:40px;">🌷</div>
+</div>
+
+<div id="envelope" class="hidden">
+  <div id="typingText"></div>
+  <div class="timestamp">Just now ✓✓</div>
+</div>
+
+<!-- Background Music (YouTube) -->
+<iframe id="music" class="hidden" width="0" height="0" src="https://www.youtube.com/embed/k4yXQkG2s1E?autoplay=1&loop=1&playlist=k4yXQkG2s1E" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+const btn = document.getElementById('openBtn');
+const bouquet = document.getElementById('bouquet');
+const envelope = document.getElementById('envelope');
+const typingText = document.getElementById('typingText');
+const music = document.getElementById('music');
+
+const message = "For you, with all my heart ❤️\n\nYou make my world brighter every day...";
+
+function typeEffect(text, i = 0) {
+  if (i < text.length) {
+    typingText.innerHTML += text.charAt(i);
+    setTimeout(() => typeEffect(text, i + 1), 40);
+  }
+}
+
+btn.onclick = () => {
+  btn.classList.add('hidden');
+  music.classList.remove('hidden');
+
+  // Confetti
+  for (let i = 0; i < 80; i++) {
+    let c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * window.innerWidth + 'px';
+    c.style.background = ['red','pink','white'][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+  }
+
+  setTimeout(() => {
+    bouquet.classList.remove('hidden');
+    bouquet.style.transform = 'scale(1)';
+  }, 1000);
+
+  setTimeout(() => {
+    for (let i = 0; i < 12; i++) {
+      let b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = Math.random() * window.innerWidth + 'px';
+      b.style.bottom = '0px';
+      document.body.appendChild(b);
+    }
+  }, 1500);
+
+  setTimeout(() => {
+    envelope.classList.remove('hidden');
+    envelope.style.transform = 'scale(1)';
+    typeEffect(message);
+  }, 2500);
+};
+</script>
+
+</body>
+</html>
